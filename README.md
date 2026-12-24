@@ -1,71 +1,60 @@
 # OpenVoiceOS YAML Config Editor
+<!-- agent-hint
+covers: what the editor does, how to install it and how to start it
+source: setup.py, requirements.txt, ovos_yaml_editor/__init__.py
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-The OpenVoiceOS Config Editor is a web application for OpenVoiceOS configuration files. It supports YAML and JSON formats. The editor gives you a simple interface to view, change, and save configuration data.
+This web application shows your [OpenVoiceOS](https://github.com/OpenVoiceOS) configuration in a browser, as YAML or JSON. It saves your changes to your user configuration file.
 
-You can edit the configuration in two formats:
-- **YAML**: this is the default format when you open the editor.
-- **JSON**: switch to this format with the tabs in the editor.
+![The editor with the YAML view open](yaml.png)
 
-![](yaml.png)
-![](json.png)
+The page also has a **Reset Config** button, which the picture does not show.
 
-## Features
+## Install
 
-- **Authentication**: the editor is protected with basic HTTP authentication.
-- **Editor interface**: an interactive editor with syntax highlighting for YAML and JSON, powered by CodeMirror.
-- **Save and reload**: save changes to the configuration files, or reload the current configuration into the editor.
-- **Issue reporting**: a direct link to report issues on GitHub.
-- **Responsive UI**: a clean interface with tabs to switch between YAML and JSON.
+```bash
+uv pip install --prerelease=allow ovos-yaml-editor
+```
 
-## Installation
+Use `--prerelease=allow` because the stable release on PyPI is older than the prereleases. The stable release has no `/status` route. It also keeps a value in your file when you set it back to the default.
 
-1. Install from PyPI:
-   ```bash
-   pip install ovos-yaml-editor
-   ```
-2. Set the environment variables for authentication:
-   ```bash
-   export EDITOR_USERNAME="your_username"
-   export EDITOR_PASSWORD="your_password"
-   ```
+Install the editor on the device that runs OpenVoiceOS.
 
-   If you do not set these, the editor uses the defaults "admin" and "password".
+## Start
 
-## Usage
+```bash
+export EDITOR_USERNAME="your_username"
+export EDITOR_PASSWORD="your_password"
+ovos-yaml-editor
+```
 
-   ```bash
-   $ ovos-yaml-editor --help
-   Usage: ovos-yaml-editor [OPTIONS]
-   
-   Run the OpenVoiceOS config editor Web UI.
-   
-   Options:
-   --host TEXT     Set to 0.0.0.0 to make externally accessible.
-   --port INTEGER  Port to run the app on.
-   --help          Show this message and exit.
-   
-   
-   $ ovos-yaml-editor --host "0.0.0.0" --port 9200
-   INFO:     Started server process [2633268]
-   INFO:     Waiting for application startup.
-   INFO:     Application startup complete.
-   INFO:     Uvicorn running on http://0.0.0.0:9200 (Press CTRL+C to quit)
-   ```
+Open `http://127.0.0.1:9210` in a browser on the same device, and log in. To connect from another computer, start the editor with `--host 0.0.0.0`.
 
-The application is available at `http://localhost:9200`.
+The default login is `admin` with the password `password`. Change it before you let other computers connect. The server uses plain HTTP. A person who logs in can read and change the whole configuration, API keys included.
 
-## Authentication
+## Before you save
 
-The editor uses basic authentication. It reads the username and password from the environment variables `EDITOR_USERNAME` and `EDITOR_PASSWORD`. The default credentials are:
-- **Username**: admin
-- **Password**: password
+- Make a copy of your `mycroft.conf`. A save writes the file again, and comments in it are lost.
+- Restart the editor after **Reset Config**, before you save again.
+
+[Edit and save the configuration](docs/editing.md) gives the full rules.
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Start and configure the editor](docs/configuration.md) | Command options, login, configuration files and the container |
+| [Edit and save the configuration](docs/editing.md) | The buttons, what a save writes, and when to restart |
+| [HTTP API](docs/http-api.md) | The routes of the server, with requests and answers |
+| [OpenVoiceOS manual: Make It Yours](https://openvoiceos.github.io/beta-technical-manual/personalize/) | The settings that most people change in `mycroft.conf` |
 
 ## Related projects
 
-- [OpenVoiceOS/ovos-config](https://github.com/OpenVoiceOS/ovos-config) — the configuration library this editor manages files for.
-- [OpenVoiceOS/ovos-core](https://github.com/OpenVoiceOS/ovos-core) — the OpenVoiceOS voice assistant core.
-
----
+- [OpenVoiceOS/ovos-config](https://github.com/OpenVoiceOS/ovos-config): the configuration library that the editor uses.
+- [OpenVoiceOS/ovos-core](https://github.com/OpenVoiceOS/ovos-core): the core of the OpenVoiceOS voice assistant.
 
 ## Credits
 
@@ -79,3 +68,7 @@ a fund established by [NLnet](https://nlnet.nl) with financial support from the
 European Commission's [Next Generation Internet](https://ngi.eu) programme, under
 the aegis of [DG Communications Networks, Content and Technology](https://commission.europa.eu/about-european-commission/departments-and-executive-agencies/communications-networks-content-and-technology_en)
 under grant agreement No [101135429](https://cordis.europa.eu/project/id/101135429).
+
+## License
+
+[Apache License 2.0](LICENSE).
