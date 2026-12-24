@@ -33,7 +33,8 @@ python3 docs/check_examples.py
 ## Rules
 
 - `setup.py` reads the version from the block in `ovos_yaml_editor/version.py`. Keep the block markers and names.
-- `release_workflow.yml` runs when a pull request into `dev` is merged. It publishes an alpha and updates `CHANGELOG.md`. Do not edit the version or the changelog by hand.
+- `release_workflow.yml` runs when a pull request into `dev` is merged, or on a manual dispatch. It publishes an alpha and updates `CHANGELOG.md`. Do not edit the version or the changelog by hand.
+- A merge makes no alpha when it changes only documentation. Documentation is the `.md` files at the root and the pages or images in `docs/`. The file `CHANGELOG.md` and the images at the root do not count. A pull request from `allcontributors[bot]` or `pre-commit-ci[bot]` makes no alpha either. The shared workflow `publish-alpha.yml` of `OpenVoiceOS/gh-automations` applies these rules.
 - `publish_stable.yml` runs on a push to `master`. It publishes the stable release and copies `master` to `dev`.
 - `conventional-label.yaml` labels a pull request from its title. Use a conventional commit title.
 

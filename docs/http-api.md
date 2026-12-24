@@ -7,7 +7,7 @@ verify: python3 docs/check_examples.py
 see: configuration.md, editing.md
 -->
 
-This page lists the routes that the web page uses, so that a script can use them too.
+This page lists the routes of the editor, so that a script can use them. The web page uses all of them except `/status`.
 
 ## Examples
 
@@ -37,6 +37,8 @@ The answer has `success` set to `true`. The server changes only the keys that `d
 | `POST` | `/config` | yes | Saves the configuration. |
 | `POST` | `/config/reset` | yes | Empties the user configuration file. |
 | `GET` | `/status` | no | A JSON object with the key `version`. |
+
+FastAPI also serves its generated API description at `/docs`, `/redoc` and `/openapi.json`, with no login.
 
 ## Login
 
