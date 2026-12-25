@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1a2](https://github.com/OpenVoiceOS/ovos-yaml-editor/tree/0.1.1a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-yaml-editor/compare/0.1.1a1...0.1.1a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#33](https://github.com/OpenVoiceOS/ovos-yaml-editor/pull/33) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.1a1](https://github.com/OpenVoiceOS/ovos-yaml-editor/tree/0.1.1a1) (2026-09-10)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-yaml-editor/compare/0.1.0a8...0.1.1a1)
